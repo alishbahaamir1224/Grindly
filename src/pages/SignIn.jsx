@@ -21,7 +21,11 @@ function SignIn() {
     e.preventDefault()
     setError('')
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password)
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      )
       if (userCredential.user) {
         navigate('/')
       }
@@ -51,7 +55,10 @@ function SignIn() {
           className="border p-2 rounded"
         />
         {error && <p className="text-red-600 text-sm">{error}</p>}
-        <button type="submit" className="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+        <button
+          type="submit"
+          className="bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
+        >
           Sign In
         </button>
       </form>

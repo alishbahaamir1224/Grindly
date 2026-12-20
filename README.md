@@ -12,11 +12,11 @@ A small single-page app built with **React (Vite)**, **react-router-dom** and **
 
 ## Routes
 
-| Path       | Page    | Notes                       |
-| ---------- | ------- | --------------------------- |
-| `/`        | Home    | Login required              |
-| `/about`   | About   | Public                      |
-| `/contact` | Contact | Public                      |
+| Path       | Page    | Notes                         |
+| ---------- | ------- | ----------------------------- |
+| `/`        | Home    | Login required                |
+| `/about`   | About   | Public                        |
+| `/contact` | Contact | Public                        |
 | `/signup`  | Sign Up | Redirects to `/` if logged in |
 | `/login`   | Sign In | Redirects to `/` if logged in |
 
