@@ -2,15 +2,14 @@ import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
 
-// Replace these placeholders with the values from your Firebase console:
-// Project settings > General > Your apps > Web app > SDK setup and configuration
+// Firebase web app configuration (from the Firebase console)
 const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.appspot.com',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_APP_ID',
+  apiKey: 'AIzaSyAbwXLl-9rG3zdJv-1eSE6E7ndNSwFxlUs',
+  authDomain: 'grindly-20608.firebaseapp.com',
+  projectId: 'grindly-20608',
+  storageBucket: 'grindly-20608.firebasestorage.app',
+  messagingSenderId: '537908532612',
+  appId: '1:537908532612:web:1e9c82b957f6b46cbaf9d1',
 }
 
 const app = initializeApp(firebaseConfig)
