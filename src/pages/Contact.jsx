@@ -1,25 +1,36 @@
 function Contact() {
   return (
-    <div className="max-w-xl">
-      <h1 className="text-3xl font-extrabold text-slate-900 mb-2">Contact</h1>
-      <p className="text-slate-600 mb-6">
-        Questions or feedback about Grindly? Get in touch.
-      </p>
+    <div className="flex flex-col gap-8">
+      <section>
+        <span className="inline-block bg-panel-2 border-2 border-line rounded-full px-3 py-1 text-xs font-bold text-lime mb-4">
+          Contact
+        </span>
+        <h1 className="font-display text-5xl sm:text-6xl font-extrabold tracking-tight leading-[1.05]">
+          Got a question? Say hi.
+        </h1>
+        <p className="text-muted text-lg mt-4 max-w-xl">
+          Feedback, bugs or ideas for Grindly. We read everything.
+        </p>
+      </section>
 
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100">
-        <div className="p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+      <section className="grid gap-5 sm:grid-cols-2">
+        <div className="rounded-2xl border-2 border-ink bg-sky text-ink p-6 shadow-[5px_5px_0_var(--color-line)] -rotate-1">
+          <p className="text-xs font-extrabold uppercase tracking-widest">
             Email
           </p>
-          <p className="font-semibold">student@example.com</p>
+          <p className="font-display text-2xl font-extrabold mt-2 break-all">
+            student@example.com
+          </p>
         </div>
-        <div className="p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <div className="rounded-2xl border-2 border-ink bg-pink text-ink p-6 shadow-[5px_5px_0_var(--color-line)] rotate-1">
+          <p className="text-xs font-extrabold uppercase tracking-widest">
             Phone
           </p>
-          <p className="font-semibold">000-000-0000</p>
+          <p className="font-display text-2xl font-extrabold mt-2">
+            000-000-0000
+          </p>
         </div>
-      </div>
+      </section>
     </div>
   )
 }

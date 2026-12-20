@@ -2,13 +2,14 @@ import { useState, useEffect } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { auth } from '../../config/firebase'
+import Logo from '../Logo'
 
-// Style for the page links (highlighted when that page is open)
+// Style for the page links (lime pill when that page is open)
 const linkClass = ({ isActive }) =>
-  'px-3 py-1.5 rounded-lg text-sm font-medium transition ' +
+  'px-3.5 py-1.5 rounded-full text-sm font-bold transition ' +
   (isActive
-    ? 'bg-indigo-100 text-indigo-700'
-    : 'text-slate-600 hover:bg-slate-100')
+    ? 'bg-lime text-ink'
+    : 'text-muted hover:text-text hover:bg-panel-2')
 
 function Navbar() {
   const [user, setUser] = useState(null)
@@ -33,13 +34,13 @@ function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
-      <div className="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2">
+    <nav className="sticky top-0 z-10 bg-ink/80 backdrop-blur border-b-2 border-line">
+      <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2">
         <Link to="/" className="flex items-center gap-2 mr-4">
-          <span className="w-8 h-8 rounded-lg bg-linear-to-br from-indigo-500 to-violet-500 text-white grid place-items-center font-extrabold">
-            G
+          <Logo className="w-9 h-9 -rotate-6" />
+          <span className="font-display font-extrabold text-xl tracking-tight">
+            grindly
           </span>
-          <span className="font-extrabold text-slate-900">Grindly</span>
         </Link>
 
         <NavLink to="/" end className={linkClass}>
@@ -56,7 +57,7 @@ function Navbar() {
           {user ? (
             <button
               onClick={handleLogout}
-              className="px-4 py-1.5 rounded-lg text-sm font-semibold bg-slate-900 text-white hover:bg-slate-700 transition"
+              className="px-4 py-1.5 rounded-full text-sm font-bold border-2 border-line text-text hover:border-late hover:text-late transition"
             >
               Logout
             </button>
@@ -64,14 +65,11 @@ function Navbar() {
             <>
               <Link
                 to="/login"
-                className="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition"
+                className="px-3.5 py-1.5 rounded-full text-sm font-bold text-muted hover:text-text hover:bg-panel-2 transition"
               >
                 Sign In
               </Link>
-              <Link
-                to="/signup"
-                className="px-4 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition"
-              >
+              <Link to="/signup" className="btn !py-1.5 text-sm">
                 Sign Up
               </Link>
             </>

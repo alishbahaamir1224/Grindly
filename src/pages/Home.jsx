@@ -112,9 +112,9 @@ function Home() {
   }
 
   if (loading)
-    return <p className="text-center text-slate-500">Loading your desk...</p>
+    return <p className="text-center text-muted">Loading your desk...</p>
 
-  // Numbers for the summary cards
+  // Numbers for the summary tiles
   const doneCount = tasks.filter((t) => t.done).length
   const pendingCount = tasks.length - doneCount
   const percent =
@@ -128,97 +128,174 @@ function Home() {
       return (a.dueDate || '9999').localeCompare(b.dueDate || '9999')
     })
 
+  // "Up next": the unfinished task with the nearest due date
+  const upNext = tasks
+    .filter((t) => !t.done)
+    .sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'))[0]
+
+  let upNextLabel = 'No due date'
+  let upNextColor = 'text-muted'
+  if (upNext && upNext.dueDate) {
+    const date = new Date(upNext.dueDate + 'T00:00:00')
+    upNextLabel =
+      'Due ' +
+      date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+    if (upNext.dueDate < today) {
+      upNextLabel = 'Overdue'
+      upNextColor = 'text-late'
+    } else if (upNext.dueDate === today) {
+      upNextLabel = 'Due today'
+      upNextColor = 'text-amber-300'
+    }
+  }
+
+  // Progress ring maths: the circle's length is 2 * PI * radius
+  const ringLength = 2 * Math.PI * 52
+  const ringFilled = (percent / 100) * ringLength
+
   const name = user.email.split('@')[0]
 
   return (
     <div className="flex flex-col gap-6">
       {/* Greeting */}
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-900">Hi, {name}</h1>
-        <p className="text-slate-500">{todayLabel}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-muted">
+          {todayLabel}
+        </p>
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold mt-1">
+          Hi, <span className="text-lime">{name}</span>
+        </h1>
       </div>
 
-      {/* Summary cards */}
-      <div className="grid grid-cols-3 gap-3">
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <p className="text-3xl font-extrabold text-slate-900">
-            {tasks.length}
-          </p>
-          <p className="text-sm text-slate-500">Total tasks</p>
+      {/* Bento tiles */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {/* Progress ring */}
+        <div className="card col-span-2 md:row-span-2 p-6 flex items-center gap-6">
+          <div className="relative w-36 h-36 shrink-0">
+            <svg
+              viewBox="0 0 120 120"
+              className="w-full h-full"
+              aria-hidden="true"
+            >
+              <circle
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                strokeWidth="10"
+                className="stroke-line"
+              />
+              <circle
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                strokeWidth="10"
+                strokeLinecap="round"
+                transform="rotate(-90 60 60)"
+                strokeDasharray={ringFilled + ' ' + ringLength}
+                className="stroke-lime transition-all duration-500"
+                style={{ filter: 'drop-shadow(0 0 6px rgb(198 255 61 / 0.7))' }}
+              />
+            </svg>
+            <div className="absolute inset-0 grid place-items-center">
+              <p className="font-display text-3xl font-extrabold">{percent}%</p>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-lime">
+              Progress
+            </p>
+            <p className="font-display text-xl font-bold mt-1">
+              {tasks.length === 0
+                ? 'Add a task to start grinding'
+                : doneCount + ' of ' + tasks.length + ' tasks done'}
+            </p>
+          </div>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <p className="text-3xl font-extrabold text-amber-500">
-            {pendingCount}
-          </p>
-          <p className="text-sm text-slate-500">To do</p>
-        </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <p className="text-3xl font-extrabold text-emerald-600">
+
+        {/* Done count */}
+        <div className="rounded-[1.25rem] border-2 border-done/40 bg-done/10 p-5">
+          <p className="font-display text-4xl font-extrabold text-done">
             {doneCount}
           </p>
-          <p className="text-sm text-slate-500">Completed</p>
+          <p className="text-sm font-semibold text-muted">Done</p>
         </div>
-      </div>
 
-      {/* Progress bar */}
-      <div>
-        <div className="flex justify-between text-sm mb-1">
-          <span className="font-semibold">Progress</span>
-          <span className="text-slate-500">{percent}%</span>
+        {/* To do count */}
+        <div className="rounded-[1.25rem] border-2 border-todo/40 bg-todo/10 p-5">
+          <p className="font-display text-4xl font-extrabold text-todo">
+            {pendingCount}
+          </p>
+          <p className="text-sm font-semibold text-muted">To do</p>
         </div>
-        <div className="h-3 bg-slate-200 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-linear-to-r from-indigo-500 to-emerald-400 rounded-full transition-all"
-            style={{ width: percent + '%' }}
-          />
+
+        {/* Up next */}
+        <div className="card col-span-2 p-5">
+          <p className="text-xs font-bold uppercase tracking-widest text-lime">
+            Up next
+          </p>
+          {upNext ? (
+            <>
+              <p className="font-display text-xl font-bold mt-1 truncate">
+                {upNext.title}
+              </p>
+              <p className={'text-sm font-bold ' + upNextColor}>
+                {upNextLabel}
+              </p>
+            </>
+          ) : (
+            <p className="text-muted mt-1">You are all caught up.</p>
+          )}
         </div>
       </div>
 
       {/* Add task form */}
-      <form
-        onSubmit={handleAdd}
-        className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3"
-      >
-        <h2 className="font-bold">Add a task</h2>
+      <form onSubmit={handleAdd} className="card p-5 flex flex-col gap-3">
+        <h2 className="font-display text-xl font-bold">Add a task</h2>
         <input
           type="text"
           placeholder="What do you need to do?"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
-          className="border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+          className="field"
         />
         <div className="flex flex-wrap gap-3">
-          <select
-            value={subject}
-            onChange={(e) => setSubject(e.target.value)}
-            aria-label="Subject"
-            className="flex-1 min-w-36 border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          >
-            {SUBJECTS.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-          <input
-            type="date"
-            value={dueDate}
-            onChange={(e) => setDueDate(e.target.value)}
-            aria-label="Due date"
-            className="flex-1 min-w-36 border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          />
-          <button
-            type="submit"
-            className="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-lg hover:bg-indigo-700 transition"
-          >
+          <div className="flex-1 min-w-40">
+            <select
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              aria-label="Subject"
+              className="field"
+            >
+              {SUBJECTS.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex-1 min-w-40">
+            <input
+              type="date"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+              aria-label="Due date"
+              className="field"
+            />
+          </div>
+          <button type="submit" className="btn">
             Add
           </button>
         </div>
       </form>
 
       {error && (
-        <p className="bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-lg px-4 py-3">
+        <p
+          role="alert"
+          className="bg-late/10 border-2 border-late/50 text-late text-sm font-semibold rounded-xl px-4 py-3"
+        >
           {error}
         </p>
       )}
@@ -230,10 +307,10 @@ function Home() {
             key={f}
             onClick={() => setFilter(f)}
             className={
-              'px-4 py-1.5 rounded-full text-sm font-semibold transition ' +
+              'border-2 rounded-full px-4 py-1.5 text-sm font-bold transition ' +
               (filter === f
-                ? 'bg-slate-900 text-white'
-                : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100')
+                ? 'bg-lime border-lime text-ink'
+                : 'border-line text-muted hover:text-text hover:border-muted')
             }
           >
             {f === 'all' ? 'All' : f === 'todo' ? 'To do' : 'Done'}
@@ -243,10 +320,10 @@ function Home() {
 
       {/* Task list */}
       {visible.length === 0 ? (
-        <div className="text-center py-12 bg-white/60 rounded-2xl border border-dashed border-slate-300">
+        <div className="text-center py-12 rounded-[1.25rem] border-2 border-dashed border-line bg-panel/50">
           <svg
             viewBox="0 0 64 64"
-            className="w-16 h-16 mx-auto mb-3 text-indigo-300"
+            className="w-16 h-16 mx-auto mb-3 text-lime/70"
             fill="none"
             stroke="currentColor"
             strokeWidth="3"
@@ -258,11 +335,11 @@ function Home() {
             <path d="M24 10v-2h16v2" />
             <path d="M23 32l6 6 12-12" />
           </svg>
-          <p className="font-semibold text-slate-700">Nothing here yet</p>
-          <p className="text-sm text-slate-500">Add your first task above.</p>
+          <p className="font-display text-lg font-bold">Nothing here yet</p>
+          <p className="text-sm text-muted">Add your first task above.</p>
         </div>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-3">
           {visible.map((task) => (
             <TaskItem
               key={task.id}

@@ -8,9 +8,9 @@ import SignIn from './pages/SignIn'
 
 function App() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-indigo-50 via-white to-sky-100 text-slate-800">
+    <div className="min-h-screen">
       <Navbar />
-      <main className="max-w-4xl mx-auto px-4 py-8">
+      <main className="max-w-5xl mx-auto px-4 py-10">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

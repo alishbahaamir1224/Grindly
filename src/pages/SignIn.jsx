@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { signInWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth'
 import { auth } from '../config/firebase'
+import Logo from '../components/Logo'
 
 function SignIn() {
   const [email, setEmail] = useState('')
@@ -35,60 +36,75 @@ function SignIn() {
   }
 
   return (
-    <div className="max-w-md mx-auto mt-6 bg-white rounded-2xl border border-slate-200 shadow-lg p-8">
-      <div className="w-12 h-12 rounded-xl bg-linear-to-br from-indigo-500 to-violet-500 text-white grid place-items-center text-xl font-extrabold mb-4">
-        G
+    <div className="relative max-w-md mx-auto mt-8">
+      {/* decorative glow behind the card */}
+      <div
+        aria-hidden="true"
+        className="absolute -inset-6 -z-10 rounded-full bg-violet/20 blur-3xl"
+      />
+
+      <div className="card p-8 relative">
+        <span
+          aria-hidden="true"
+          className="absolute -top-3 -right-3 rotate-6 bg-pink text-ink text-xs font-extrabold px-3 py-1 rounded-full border-2 border-ink shadow-[2px_2px_0_var(--color-ink)]"
+        >
+          study mode on
+        </span>
+
+        <Logo className="w-14 h-14 -rotate-6 mb-5" />
+        <h1 className="font-display text-3xl font-extrabold tracking-tight">
+          Welcome back
+        </h1>
+        <p className="text-muted mt-1 mb-6">Sign in to see your tasks.</p>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <label className="flex flex-col gap-1.5 text-sm font-bold">
+            Email
+            <input
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              autoComplete="email"
+              className="field font-normal"
+            />
+          </label>
+          <label className="flex flex-col gap-1.5 text-sm font-bold">
+            Password
+            <input
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              autoComplete="current-password"
+              className="field font-normal"
+            />
+          </label>
+          {error && (
+            <p
+              role="alert"
+              className="bg-late/10 border-2 border-late text-late text-sm font-semibold rounded-xl px-3 py-2"
+            >
+              {error}
+            </p>
+          )}
+          <button type="submit" className="btn mt-1 py-3">
+            Sign In
+          </button>
+        </form>
+
+        <p className="text-sm text-muted mt-6 text-center">
+          New here?{' '}
+          <Link
+            to="/signup"
+            className="text-lime font-bold underline decoration-2 underline-offset-4 hover:text-text"
+          >
+            Create an account
+          </Link>
+        </p>
       </div>
-      <h1 className="text-2xl font-extrabold text-slate-900">Welcome back</h1>
-      <p className="text-slate-500 mb-6">Sign in to see your tasks.</p>
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-1 text-sm font-semibold">
-          Email
-          <input
-            type="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoComplete="email"
-            className="border border-slate-300 rounded-lg px-3 py-2 font-normal focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm font-semibold">
-          Password
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            autoComplete="current-password"
-            className="border border-slate-300 rounded-lg px-3 py-2 font-normal focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          />
-        </label>
-        {error && (
-          <p className="bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-lg px-3 py-2">
-            {error}
-          </p>
-        )}
-        <button
-          type="submit"
-          className="bg-indigo-600 text-white font-semibold py-2.5 rounded-lg hover:bg-indigo-700 transition"
-        >
-          Sign In
-        </button>
-      </form>
-
-      <p className="text-sm text-slate-500 mt-5 text-center">
-        New here?{' '}
-        <Link
-          to="/signup"
-          className="text-indigo-600 font-semibold hover:underline"
-        >
-          Create an account
-        </Link>
-      </p>
     </div>
   )
 }

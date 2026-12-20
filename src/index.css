@@ -1,5 +1,102 @@
 @import 'tailwindcss';
 
+/* Grindly look: dark focus base + sticker-style details.
+   Colours below become Tailwind classes, e.g. bg-ink, text-lime, border-line */
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+
+  --color-ink: #0c0c14; /* page background */
+  --color-panel: #151522; /* cards */
+  --color-panel-2: #1e1e30; /* inputs, inner blocks */
+  --color-line: #2e2e48; /* borders */
+  --color-text: #f2f2fa;
+  --color-muted: #9a9ab5;
+
+  --color-lime: #c6ff3d; /* main accent */
+  --color-violet: #8b5cf6;
+  --color-sky: #4cc9f0;
+  --color-pink: #ff7ad9;
+  --color-todo: #ff9f1c; /* task: to do (orange) */
+  --color-done: #3ddc84; /* task: completed (green) */
+  --color-late: #ff4d6d; /* task: overdue (red) */
+}
+
+body {
+  background:
+    radial-gradient(
+      60rem 30rem at 10% -10%,
+      rgb(139 92 246 / 0.22),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 28rem at 100% 0%,
+      rgb(198 255 61 / 0.1),
+      transparent 55%
+    ),
+    var(--color-ink);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+/* A card with a chunky border and a hard "sticker" shadow */
+.card {
+  background: var(--color-panel);
+  border: 2px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: 4px 4px 0 var(--color-line);
+}
+
+/* Main button: lime with dark text */
+.btn {
+  background: var(--color-lime);
+  color: var(--color-ink);
+  font-weight: 800;
+  border-radius: 0.9rem;
+  padding: 0.6rem 1.25rem;
+  box-shadow: 3px 3px 0 rgb(198 255 61 / 0.3);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 rgb(198 255 61 / 0.35);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgb(198 255 61 / 0.3);
+}
+
+/* Text inputs, selects, date fields */
+.field {
+  background: var(--color-panel-2);
+  border: 2px solid var(--color-line);
+  border-radius: 0.8rem;
+  padding: 0.6rem 0.85rem;
+  color: var(--color-text);
+  width: 100%;
+}
+.field::placeholder {
+  color: var(--color-muted);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-lime);
+}
+select.field option {
+  background: var(--color-panel-2);
+}
+input[type='date'].field {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover,
+  .btn:active {
+    transition: none;
+    transform: none;
+  }
 }
