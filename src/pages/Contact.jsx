@@ -3,7 +3,7 @@ function Contact() {
     <div className="max-w-xl">
       <h1 className="text-3xl font-extrabold text-slate-900 mb-2">Contact</h1>
       <p className="text-slate-600 mb-6">
-        Questions or feedback about StudyDesk? Get in touch.
+        Questions or feedback about Grindly? Get in touch.
       </p>
 
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100">

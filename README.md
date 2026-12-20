@@ -1,4 +1,4 @@
-# StudyDesk
+# Grindly
 
 A small study planner built with **React (Vite)**, **react-router-dom**, **Firebase Authentication** (email/password) and **Firestore**. Styled with Tailwind CSS.
 

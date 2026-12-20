@@ -37,9 +37,9 @@ function Navbar() {
       <div className="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2">
         <Link to="/" className="flex items-center gap-2 mr-4">
           <span className="w-8 h-8 rounded-lg bg-linear-to-br from-indigo-500 to-violet-500 text-white grid place-items-center font-extrabold">
-            S
+            G
           </span>
-          <span className="font-extrabold text-slate-900">StudyDesk</span>
+          <span className="font-extrabold text-slate-900">Grindly</span>
         </Link>
 
         <NavLink to="/" end className={linkClass}>

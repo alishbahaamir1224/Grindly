@@ -18,10 +18,10 @@ function About() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900">
-          About StudyDesk
+          About Grindly
         </h1>
         <p className="text-slate-600 mt-2 max-w-2xl">
-          StudyDesk is a small study planner. Add your assignments and revision
+          Grindly is a small study planner. Add your assignments and revision
           tasks, give each one a subject and a due date, and tick them off as
           you finish. It is built with React, react-router-dom, Firebase
           Authentication and Firestore.

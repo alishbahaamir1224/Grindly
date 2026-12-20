@@ -34,7 +34,7 @@ function SignUp() {
   return (
     <div className="max-w-md mx-auto mt-6 bg-white rounded-2xl border border-slate-200 shadow-lg p-8">
       <div className="w-12 h-12 rounded-xl bg-linear-to-br from-indigo-500 to-violet-500 text-white grid place-items-center text-xl font-extrabold mb-4">
-        S
+        G
       </div>
       <h1 className="text-2xl font-extrabold text-slate-900">
         Create your account
